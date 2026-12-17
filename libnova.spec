@@ -3,17 +3,14 @@
 
 Summary:	General purpose astronomy and astrodynamics library
 Name:		libnova
-Version:	0.15.0
-Release:	13
+Version:	0.16.0
+Release:	1
 Group:		Sciences/Astronomy
 License:	LGPLv2+
 URL:		https://sourceforge.net/projects/libnova/
-Source0:	https://downloads.sourceforge.net/%{name}/%{name}-%{version}.tar.gz
+Source0:	https://archive.ubuntu.com/ubuntu/pool/universe/libn/libnova/libnova_0.16.orig.tar.xz#/libnova-%{version}.tar.xz
 BuildSystem:	autotools
 BuildRequires:	automake
-
-%patchlist
-libnova-0.15.0-cflags.patch
 
 %description
 Libnova is a general purpose, double precision, celestial mechanics,
@@ -43,11 +40,13 @@ Obsoletes:	%{_lib}nova0.15-devel < %{EVRD}
 Contains library and header files for nova.
 
 %prep
-%autosetup -p1
+%autosetup -p1 -n libnova
+echo %{version} > .tarball-version
+sed -i 's/^CFLAGS=-Wall$/CFLAGS="${CFLAGS} -Wall"/' configure.ac
 autoconf
 
 %files -n %{libname}
-%{_libdir}/libnova-0.15.so.*
+%{_libdir}/libnova-0.16.so.*
 
 %files -n %{devname}
 %doc examples/*.c
