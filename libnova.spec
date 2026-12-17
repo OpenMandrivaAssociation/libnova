@@ -41,9 +41,11 @@ Contains library and header files for nova.
 
 %prep
 %autosetup -p1 -n libnova
+# git-version-gen reads this when autoconf runs. %%configure regenerates
+# configure after the CFLAGS sed. A bare autoconf fails here because
+# aclocal has not created aclocal.m4 yet.
 echo %{version} > .tarball-version
 sed -i 's/^CFLAGS=-Wall$/CFLAGS="${CFLAGS} -Wall"/' configure.ac
-autoconf
 
 %files -n %{libname}
 %{_libdir}/libnova-0.16.so.*
